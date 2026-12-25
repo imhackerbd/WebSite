@@ -1,0 +1,32 @@
+{
+  "variables": [
+    {
+      "id": "title",
+      "label": "শিরোনাম",
+      "type": "text",
+      "value": "যোগাযোগ",
+      "enabled": true
+    },
+    {
+      "id": "address",
+      "label": "ঠিকানা",
+      "type": "textarea",
+      "value": "স্কুলের ঠিকানা লিখুন",
+      "enabled": true
+    },
+    {
+      "id": "phone",
+      "label": "ফোন",
+      "type": "phone",
+      "value": "ফোন নম্বর লিখুন",
+      "enabled": true
+    },
+    {
+      "id": "email",
+      "label": "ইমেইল",
+      "type": "email",
+      "value": "ইমেইল লিখুন",
+      "enabled": true
+    }
+  ]
+}

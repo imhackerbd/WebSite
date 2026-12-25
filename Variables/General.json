@@ -1,0 +1,37 @@
+{
+  "variables": [
+    {
+      "id": "name",
+      "label": "স্কুলের নাম",
+      "type": "text",
+      "value": "স্বপ্নসিঁড়ি মডেল স্কুল",
+      "enabled": true
+    },
+    {
+      "id": "slogan",
+      "label": "স্লোগান",
+      "type": "text",
+      "value": "স্বপ্নের পথে, এক ধাপ করে",
+      "enabled": true
+    },
+    {
+      "id": "about",
+      "label": "আমাদের সম্পর্কে",
+      "type": "textarea",
+      "value": "স্বপ্নসিঁড়ি মডেল স্কুল শিশুদের আনন্দময় পরিবেশে মানসম্মত শিক্ষা, শৃঙ্খলা ও নৈতিকতা শেখাতে কাজ করে।",
+      "enabled": true
+    },
+    {
+      "id": "sections",
+      "label": "ওয়েবসাইটের বিভাগ",
+      "type": "array",
+      "value": [
+        "Notices",
+        "Academic",
+        "Teachers",
+        "Contact"
+      ],
+      "enabled": true
+    }
+  ]
+}

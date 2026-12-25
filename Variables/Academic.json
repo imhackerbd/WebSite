@@ -1,0 +1,27 @@
+{
+  "variables": [
+    {
+      "id": "title",
+      "label": "শিরোনাম",
+      "type": "text",
+      "value": "একাডেমিক",
+      "enabled": true
+    },
+    {
+      "id": "list",
+      "label": "শ্রেণি",
+      "type": "array",
+      "value": [
+        {
+          "title": "প্রাক-প্রাথমিক",
+          "text": "প্লে ও নার্সারি (নমুনা)"
+        },
+        {
+          "title": "প্রাথমিক",
+          "text": "প্রথম থেকে পঞ্চম শ্রেণি (নমুনা)"
+        }
+      ],
+      "enabled": true
+    }
+  ]
+}

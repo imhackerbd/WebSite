@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>স্বপ্নসিঁড়ি মডেল স্কুল</title>
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--text:#14213d;--brand:#1d4e89;--sun:#ffb703}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.7}
+nav{position:sticky;top:0;background:var(--brand);display:flex;gap:18px;overflow-x:auto;padding:12px 16px;white-space:nowrap}
+nav a{color:#fff;text-decoration:none}
+header{background:linear-gradient(160deg,#1d4e89,#14213d);color:#fff;text-align:center;padding:56px 16px;border-bottom:8px solid var(--sun)}
+h1{margin:0;font-size:clamp(1.8rem,7vw,3rem)}h2{border-left:6px solid var(--sun);padding-left:10px}
+main{max-width:900px;margin:auto;padding:16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001;white-space:pre-line;overflow-wrap:anywhere}
+img{max-width:100%;border-radius:10px}footer{text-align:center;padding:24px}
+</style></head><body>
+<nav id="nav"><a href="#top">হোম</a></nav>
+<header id="top"><h1 id="name">স্বপ্নসিঁড়ি মডেল স্কুল</h1><p id="slogan"></p></header>
+<main id="main"></main><footer id="foot"></footer>
+<script>
+function el(tag,parent,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+function load(n){return fetch('Variables/'+encodeURIComponent(n)+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(d){
+ var o={};d.variables.forEach(function(v){if(v.enabled!==false)o[v.id]=v});return o})}
+function val(o,k){return o[k]?o[k].value:''}
+function show(box,v){
+ if(v.type==='array'){var g=el('div',box,'','grid');v.value.forEach(function(x){var c=el('div',g,'','card');el('strong',c,x.title);el('div',c,x.text)})}
+ else if(v.type==='image'){if(v.value){var i=el('img',box);i.src=v.value;i.alt=v.label}}
+ else el('p',box,v.label+': '+v.value,'card')}
+load('General').then(function(g){
+ var name=val(g,'name');document.title=name;
+ document.getElementById('name').textContent=name;
+ document.getElementById('slogan').textContent=val(g,'slogan');
+ document.getElementById('foot').textContent='© '+new Date().getFullYear()+' '+name;
+ var main=document.getElementById('main');
+ el('h2',main,'আমাদের সম্পর্কে');el('p',main,val(g,'about'),'card');
+ (val(g,'sections')||[]).forEach(function(n,i){
+  var s=el('section',main);s.id='s'+i;
+  var a=el('a',document.getElementById('nav'),n);a.href='#s'+i;
+  load(n).then(function(o){
+   var t=val(o,'title')||n;a.textContent=t;el('h2',s,t);
+   Object.keys(o).forEach(function(k){if(k!=='title')show(s,o[k])})
+  }).catch(function(){el('p',s,n+' লোড করা যায়নি','card')})
+ })
+}).catch(function(){el('p',document.getElementById('main'),'তথ্য লোড করা যায়নি','card')})
+</script></body></html>

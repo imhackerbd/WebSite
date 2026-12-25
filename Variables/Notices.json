@@ -1,0 +1,23 @@
+{
+  "variables": [
+    {
+      "id": "title",
+      "label": "শিরোনাম",
+      "type": "text",
+      "value": "নোটিশ",
+      "enabled": true
+    },
+    {
+      "id": "list",
+      "label": "নোটিশ তালিকা",
+      "type": "array",
+      "value": [
+        {
+          "title": "ভর্তি চলছে (নমুনা)",
+          "text": "২০২৭ শিক্ষাবর্ষে ভর্তির তথ্যের জন্য অফিসে যোগাযোগ করুন।"
+        }
+      ],
+      "enabled": true
+    }
+  ]
+}

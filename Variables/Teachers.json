@@ -1,0 +1,23 @@
+{
+  "variables": [
+    {
+      "id": "title",
+      "label": "শিরোনাম",
+      "type": "text",
+      "value": "শিক্ষকবৃন্দ",
+      "enabled": true
+    },
+    {
+      "id": "list",
+      "label": "শিক্ষক",
+      "type": "array",
+      "value": [
+        {
+          "title": "শিক্ষকের নাম লিখুন",
+          "text": "প্রধান শিক্ষক"
+        }
+      ],
+      "enabled": true
+    }
+  ]
+}
